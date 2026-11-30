@@ -5,6 +5,9 @@ import sys
 import psutil
 
 def main():
+    print('MAIN')
+    print('/'*50)
+
     print("ОС:", platform.system(), platform.release())
     print("Платформа:", platform.platform())
     print("Архитектура:", platform.machine())
@@ -15,6 +18,10 @@ def main():
     print("Версия Python:", platform.python_version())
     print("Ядер CPU (логических):", psutil.cpu_count(logical=True))
     print("Загрузка CPU (%):", psutil.cpu_percent(interval=1))
+
+    print()
+    print('PSUTIL')
+    print('/'*50)
 
     ram = psutil.virtual_memory()
     print("ОЗУ всего (ГБ):", round(ram.total / (1024**3), 2))
