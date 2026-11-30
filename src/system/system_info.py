@@ -4,7 +4,7 @@ import sys
 
 import psutil
 
-def main():
+def get_system_info():
     print('MAIN')
     print('/'*50)
 
@@ -29,7 +29,3 @@ def main():
 
     disk = psutil.disk_usage("/")
     print("Диск / свободно (ГБ):", round(disk.free / (1024**3), 2))
-
-
-if __name__ == "__main__":
-    main()
