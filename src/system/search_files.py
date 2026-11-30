@@ -3,7 +3,12 @@ import string
 
 import settings
 
-def _get_root_dirs():
+def _get_root_dirs() -> list[str]:
+    """Получает корневую папку в зависимости от ОС
+
+    Returns:
+        list[str]: Список корневых каталогов
+    """
     if settings.CURENT_OS == "Windows":
         return [
             f"{letter}:\\" for letter in string.ascii_uppercase if os.path.exists(f"{letter}:\\")
@@ -30,6 +35,7 @@ def find_files(start_dirs: list[str], target_name: str):
         except (PermissionError, FileNotFoundError, OSError):
             continue
 
-roots = _get_root_dirs()
-for path in find_files(roots, "Снимок экрана — 2026-11-27 в 21.53.37.png"):
-    print(path)
+def run():
+    roots = _get_root_dirs()
+    for path in find_files(roots, "Снимок экрана — 2026-11-27 в 21.53.37.png"):
+        print(path)
