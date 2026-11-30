@@ -14,4 +14,10 @@ CURENT_OS = ""
 
 # === SEARCH FILES ===
 
-# Список игнорируемых каталогов
+SKIP_DIRS = {
+    ".git", "node_modules", "$Recycle.Bin", "System Volume Information",
+    "proc", "sys", "dev", "run", "tmp"
+}
+"""
+Список игнорируемых каталогов
+"""

@@ -3,11 +3,6 @@ import string
 
 import settings
 
-SKIP_DIRS = {
-    ".git", "node_modules", "$Recycle.Bin", "System Volume Information",
-    "proc", "sys", "dev", "run", "tmp"
-}
-
 def _get_root_dirs():
     if settings.CURENT_OS == "Windows":
         return [
@@ -25,7 +20,7 @@ def find_files(start_dirs: list[str], target_name: str):
         try:
             with os.scandir(current) as entries:
                 for entry in entries:
-                    if entry.name in SKIP_DIRS: continue
+                    if entry.name in settings.SKIP_DIRS: continue
 
                     if entry.is_dir(follow_symlinks=False):
                         stack.append(entry.path)
